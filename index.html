@@ -7,7 +7,9 @@
 <meta name="referrer" content="strict-origin">
 <meta name="theme-color" content="#102c31">
 <title>Sheet Monitor · Theo dõi đơn hàng</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./style.css">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -32,6 +34,7 @@
 <div class="actions"><a id="source" class="link" rel="noreferrer" target="_blank">Mở Sheet ↗</a>
 <button id="sound" aria-pressed="false">Bật âm thanh</button><button class="primary" id="refresh">Đồng bộ ngay</button></div>
 </div>
+<div id="pushPanel" class="panel push-panel" hidden><strong>Thông báo nền</strong><div class="actions"><button id="pushToggle" type="button" disabled>Bật thông báo nền</button><button id="pushTest" type="button" disabled>Gửi thử</button></div><small id="pushStatus" role="status">Chưa bật thông báo nền.</small></div>
 <p id="feedback" role="status"></p>
 <div class="columns">
 <section class="panel"><div class="cap row"><h2>Thông báo</h2><span class="pill" id="total"></span></div><div id="events"></div></section>
@@ -46,6 +49,7 @@
 <p id="orderInfo"></p><label id="editLabel">Trạng thái mới<select id="choice" aria-label="Trạng thái mới"></select><input id="typed" aria-label="Nhập trạng thái" hidden maxlength="120"></label>
 <div class="row"><button id="cancel" type="button">Hủy</button><button id="save" class="primary" type="submit">Lưu vào Sheet</button></div></form></dialog>
 <script src="./config.js"></script>
+<script src="./push-config.js"></script>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

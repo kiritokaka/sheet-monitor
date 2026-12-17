@@ -451,7 +451,7 @@ async function sync() {
     $('gate').hidden=true;
     render();
     message('note',tabs.length+' tab · Đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN')+' · Mỗi 30 giây');
-    if (count) beep();
+    if (count && document.visibilityState==='visible') beep();
   } catch(e) {
     if ($('board').hidden || /từ chối|Không tìm thấy Sheet/.test(e.message)) lock(e.message);
     else message('note','Chưa thể đồng bộ · '+e.message,true);
@@ -559,7 +559,7 @@ function connect() {
           message('feedback','');
           message('gateInfo','Đang đọc các tab từ Google Sheets…');
           await sync();
-          if(token) timer=setInterval(sync,30000);
+          if(token) { timer=setInterval(sync,30000); import('./push.js').then(m=>m.mountPush(()=>token,sync)).catch(()=>message('pushStatus','Chưa tải được tính năng thông báo nền.',true)); }
         } catch(e) {lock(e.message);}
       }
     });
